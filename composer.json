@@ -21,7 +21,7 @@
         "scify/laravel-cookie-guard": "^4.1",
         "sentry/sentry-laravel": "^4.27.0",
         "spatie/laravel-sitemap": "^7.4",
-        "symfony/http-client": "^6.4",
+        "symfony/http-client": "^8.2",
         "symfony/mailgun-mailer": "^6.4"
     },
     "require-dev": {
