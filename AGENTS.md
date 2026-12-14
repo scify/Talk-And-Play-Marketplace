@@ -25,7 +25,8 @@ the desktop app downloads approved ones through `routes/api.php`. Default branch
   entry in the same commit (PHPStan fails on unmatched entries).
 - New npm packages: versions released at least 7 days ago (`.npmrc` `min-release-age=7` enforces it). npm 12 on the
   host may print `install-scripts` warnings; they are expected (`ignore-scripts=true`).
-- `composer require` / `composer update` without `-W`; use `-w` with the exact packages instead.
+- `composer require` / `composer update` without `-W`; use `-w` with the exact packages instead. `composer.json` sets a
+  7-day cooldown; take a newer security fix with `--no-cooldown <vendor/package>`, never in a script.
 - `main` accepts only pull requests with a passing `ci / CI` check (ruleset, no bypass). Work on a branch; ask before
   every push, force push, tag and release.
 - Commits are authored by Paul only, without `Co-Authored-By` lines. Pull request descriptions have no "Test plan"

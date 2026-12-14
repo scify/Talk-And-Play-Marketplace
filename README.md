@@ -30,7 +30,7 @@ desktop app can download them.
 
 ## Tech stack
 
-- **Backend:** Laravel 12, PHP 8.2 or newer (DDEV runs PHP 8.2, CI runs PHP 8.4), MySQL 8.0
+- **Backend:** Laravel 12, PHP 8.4.1 or newer (DDEV and CI run PHP 8.4), MySQL 8.0
 - **Frontend:** Vue 2.7, Vite 7, Bootstrap 5, Sass, jQuery
 - **Tooling:** Pest (PHPUnit), Laravel Pint, Larastan (PHPStan), ESLint
 - **Local environment:** [DDEV](https://ddev.com/)
@@ -98,6 +98,17 @@ comes from `.nvmrc` (**24.21.0**); a DDEV start hook keeps `nodejs_version` in `
 - `engine-strict=true`: npm refuses to install with a Node or npm version outside `engines` in `package.json`
 
 Use `npm ci` to install exactly what `package-lock.json` specifies (`composer setup` does this).
+
+### Composer supply-chain settings
+
+`composer.json` hardens Composer for this project:
+
+- `config.policy.cooldown.period` is `7 days`: `composer update` and `composer require` choose only package versions
+  that are at least 7 days old. `composer install` installs exactly `composer.lock` and ignores the cooldown. To take a
+  newer security fix, run `ddev composer update --no-cooldown <vendor/package>` once.
+- `config.audit.abandoned` is `fail`: `composer audit` fails on abandoned packages.
+- `require-dev` requires Composer 2.11 or newer, which knows the cooldown. DDEV has it; an older Composer on the host
+  refuses to install.
 
 ## Tests
 

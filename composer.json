@@ -8,7 +8,7 @@
     ],
     "license": "MIT",
     "require": {
-        "php": "^8.2.0",
+        "php": "^8.4.1",
         "ext-json": "*",
         "ext-libxml": "*",
         "ext-simplexml": "*",
@@ -25,6 +25,7 @@
         "symfony/mailgun-mailer": "^6.4"
     },
     "require-dev": {
+        "composer": "^2.11",
         "barryvdh/laravel-debugbar": "^3.16",
         "fakerphp/faker": "^1.9.1",
         "larastan/larastan": "^3",
@@ -113,6 +114,14 @@
         "allow-plugins": {
             "php-http/discovery": true,
             "pestphp/pest-plugin": true
+        },
+        "policy": {
+            "cooldown": {
+                "period": "7 days"
+            }
+        },
+        "audit": {
+            "abandoned": "fail"
         }
     },
     "minimum-stability": "stable",
