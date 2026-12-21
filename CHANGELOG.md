@@ -44,6 +44,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   `masterminds/html5` 2.13.0, `symfony/yaml` 7.4.26, `laravel/pint` 1.32.3, and the WebAuthn libraries that
   `laravel/fortify` installs (`spomky-labs/pki-framework` 1.6.4, `spomky-labs/cbor-php` 3.5.0, `web-auth/cose-lib`
   4.9.0, `web-auth/webauthn-lib` 5.3.19; passkeys are not enabled).
+- Updated `vite` to 7.3.8 (the dev server allowed remote code execution).
 - Node.js 24.22.1 in `.nvmrc` and DDEV (CVE-2026-111497, CVE-2026-105483, CVE-2026-106069, CVE-2026-105482).
 - Laravel 12.70.1, now the minimum (`^12.70.1`): Mail Markdown did not escape inline Markdown in user input
   (laravel/framework #61755, #62027).
