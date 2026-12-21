@@ -14,8 +14,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   `git checkout -- public/vendor/scify` (move any colour edits from `_variables.css` to `resources/sass/app.scss`,
   see README "Cookie consent"). After the checkout, run `composer install` with scripts: it publishes the files again.
   Until then every page answers HTTP 500.
-- Node.js 24.22.1 or newer (or 22.23.4+ / 26.12.1+) and npm 11.19.1 or newer are required to build the frontend.
-  `npm ci` and `npm run` refuse older versions (`engines` and `devEngines` in `package.json`).
+- Node.js 24.22.1+ or 26.12.1+ and npm 11.19.1 or newer are required to build the frontend. `npm ci` and `npm run`
+  refuse older versions (`engines` and `devEngines` in `package.json`). Node.js 22 is not supported: it ships npm 10.
 - PHP 8.4.1 or newer is required (`composer.json`; DDEV now runs PHP 8.4). The locked Symfony 8 packages already
   needed it, so a server or DDEV on PHP 8.2 or 8.3 could not install this release.
 - Development needs Composer 2.11 or newer (`require-dev`), and DDEV 1.25.6 or newer, which installs it. Older
