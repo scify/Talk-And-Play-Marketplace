@@ -14,15 +14,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   `git checkout -- public/vendor/scify` (move any colour edits from `_variables.css` to `resources/sass/app.scss`,
   see README "Cookie consent"). After the checkout, run `composer install` with scripts: it publishes the files again.
   Until then every page answers HTTP 500.
-- Node.js 24.22.1 or newer (or 22.23.4+ / 26.12.1+) and npm 11.19.1 or newer are required to build the frontend.
-  `npm ci` and `npm run` refuse older versions (`engines` and `devEngines` in `package.json`).
+- Node.js 24.22.1+ or 26.12.1+ and npm 11.19.1 or newer are required to build the frontend. `npm ci` and `npm run`
+  refuse older versions (`engines` and `devEngines` in `package.json`). Node.js 22 is not supported: it ships npm 10.
+- PHP 8.4.1 or newer is required (`composer.json`; DDEV now runs PHP 8.4). The locked Symfony 8 packages already
+  needed it, so a server or DDEV on PHP 8.2 or 8.3 could not install this release.
+- Development needs Composer 2.11 or newer (`require-dev`), and DDEV 1.25.6 or newer, which installs it. Older
+  Composer versions refuse `composer install`. The server runs `composer install --no-dev`, which skips this check.
 
 ### Added
 
 - `AGENTS.md` with guidance for AI coding agents; `CLAUDE.md` imports it.
+- Composer waits 7 days before it installs a new package release (`config.policy.cooldown` in `composer.json`), and
+  `composer audit` fails on abandoned packages.
+- Dependabot opens version updates for the GitHub Actions pins in one grouped PR, after a 7-day cooldown.
 
 ### Changed
 
+- The CI and security workflows call `scify/.github` v0.4.0 by commit SHA.
 - `composer setup` links `public/storage` with the relative path `../storage/app/public`, so the link works on the host
   and in DDEV. It replaces an existing absolute link.
 - DDEV uses its default OPcache settings, so code changes show at once (before: up to 60 seconds).

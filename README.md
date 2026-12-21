@@ -30,7 +30,7 @@ desktop app can download them.
 
 ## Tech stack
 
-- **Backend:** Laravel 12, PHP 8.2 or newer (DDEV runs PHP 8.2, CI runs PHP 8.4), MySQL 8.0
+- **Backend:** Laravel 12, PHP 8.4.1 or newer (DDEV and CI run PHP 8.4), MySQL 8.0
 - **Frontend:** Vue 2.7, Vite 7, Bootstrap 5, Sass, jQuery
 - **Tooling:** Pest (PHPUnit), Laravel Pint, Larastan (PHPStan), ESLint
 - **Local environment:** [DDEV](https://ddev.com/)
@@ -205,8 +205,8 @@ Deploy a release tag (`git checkout vX.Y.Z`), not `main`. Read the upgrade notes
      must be complete before the build in step 3.
 2. `composer install --no-dev --optimize-autoloader`, with scripts: it also publishes the cookie consent assets to
    `public/vendor/scify`, which are not in git and which every page needs.
-3. Node.js 24.21.0 on the build machine; build the frontend with `npm ci && npm run build`. The build writes to
-   `public/build`.
+3. Node.js 24.22.1 or newer (`.nvmrc`) on the build machine; build the frontend with `npm ci && npm run build`. The
+   build writes to `public/build`.
 4. `php artisan migrate --force`, `php artisan storage:link`, then `php artisan config:cache`, `route:cache` and
    `view:cache`.
 5. The web server's user must be able to write to `storage/` and `bootstrap/cache/`.
