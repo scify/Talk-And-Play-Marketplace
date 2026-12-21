@@ -29,6 +29,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- The CI and security workflows call `scify/.github` v0.4.0 by commit SHA.
 - `composer setup` links `public/storage` with the relative path `../storage/app/public`, so the link works on the host
   and in DDEV. It replaces an existing absolute link.
 - DDEV uses its default OPcache settings, so code changes show at once (before: up to 60 seconds).
