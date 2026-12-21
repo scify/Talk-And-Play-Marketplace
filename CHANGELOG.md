@@ -40,6 +40,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The cookie consent assets (`public/vendor/scify`) are no longer tracked in git; Composer publishes them on every
   install. Override their colours in `resources/sass/app.scss` (README "Cookie consent").
 
+### Fixed
+
+- Production installs (`composer install --no-dev`) load `app/Utils/UrlHelpers.php` again. It was in `autoload-dev`,
+  so every page with the menu failed with "Call to undefined function UrlMatchesMenuItem()".
+
 ### Security
 
 - Updated the PHP dependencies with security fixes outside the 7-day cooldown: `laravel/framework` 12.77.0,
