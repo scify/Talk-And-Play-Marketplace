@@ -16,6 +16,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   Until then every page answers HTTP 500.
 - Node.js 24.22.1 or newer (or 22.23.4+ / 26.12.1+) and npm 11.19.1 or newer are required to build the frontend.
   `npm ci` and `npm run` refuse older versions (`engines` and `devEngines` in `package.json`).
+- PHP 8.4.1 or newer is required (`composer.json`; DDEV now runs PHP 8.4). The locked Symfony 8 packages already
+  needed it, so a server or DDEV on PHP 8.2 or 8.3 could not install this release.
 
 ### Added
 

@@ -30,7 +30,7 @@ desktop app can download them.
 
 ## Tech stack
 
-- **Backend:** Laravel 12, PHP 8.2 or newer (DDEV runs PHP 8.2, CI runs PHP 8.4), MySQL 8.0
+- **Backend:** Laravel 12, PHP 8.4.1 or newer (DDEV and CI run PHP 8.4), MySQL 8.0
 - **Frontend:** Vue 2.7, Vite 7, Bootstrap 5, Sass, jQuery
 - **Tooling:** Pest (PHPUnit), Laravel Pint, Larastan (PHPStan), ESLint
 - **Local environment:** [DDEV](https://ddev.com/)
