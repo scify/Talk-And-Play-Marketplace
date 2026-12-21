@@ -146,8 +146,9 @@ required check `ci / CI` in the branch protection of `main`.
 
 Releases follow [Semantic Versioning](https://semver.org/): increase the **major** version for changes that break
 users or deployments without a migration path, the **minor** version for new features and compatible changes, and the
-**patch** version for bug fixes only. The version is defined only in `package.json`; the app shows it in the footer.
-Releases are tagged `vX.Y.Z`. All changes are recorded in [CHANGELOG.md](CHANGELOG.md).
+**patch** version for bug fixes only. The version is defined only in `package.json`; the footer shows it, with the
+short hash of the deployed commit. Releases are tagged `vX.Y.Z`. All changes are recorded in
+[CHANGELOG.md](CHANGELOG.md).
 
 `main` accepts changes only through pull requests with a passing `ci / CI` check (repository ruleset), so a release
 goes through a pull request. To release version `X.Y.Z` from an up-to-date `main` with green CI:

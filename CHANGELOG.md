@@ -23,6 +23,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- The footer shows the short hash of the deployed commit next to the version, for example `version 1.1.0 (abc1234)`.
+  The app reads it from `.git`, or from a `REVISION` file when a deploy writes one.
 - `AGENTS.md` with guidance for AI coding agents; `CLAUDE.md` imports it.
 - Composer waits 7 days before it installs a new package release (`config.policy.cooldown` in `composer.json`), and
   `composer audit` fails on abandoned packages.
