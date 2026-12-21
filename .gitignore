@@ -27,3 +27,6 @@ public/*.html
 /coverage
 # Published by composer (post-autoload-dump); override colours in resources/sass, not here.
 /public/vendor/scify
+
+# Written by a deploy that copies no .git (see config/app.php)
+/REVISION
