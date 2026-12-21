@@ -18,10 +18,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   `npm ci` and `npm run` refuse older versions (`engines` and `devEngines` in `package.json`).
 - PHP 8.4.1 or newer is required (`composer.json`; DDEV now runs PHP 8.4). The locked Symfony 8 packages already
   needed it, so a server or DDEV on PHP 8.2 or 8.3 could not install this release.
+- Development needs Composer 2.11 or newer (`require-dev`), and DDEV 1.25.6 or newer, which installs it. Older
+  Composer versions refuse `composer install`. The server runs `composer install --no-dev`, which skips this check.
 
 ### Added
 
 - `AGENTS.md` with guidance for AI coding agents; `CLAUDE.md` imports it.
+- Composer waits 7 days before it installs a new package release (`config.policy.cooldown` in `composer.json`), and
+  `composer audit` fails on abandoned packages.
 
 ### Changed
 
